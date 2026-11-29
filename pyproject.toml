@@ -9,6 +9,7 @@ dependencies = [
   "fastapi",
   "matplotlib",
   "numpy",
+  "openpyxl",
   "pandas",
   "pydicom",
 ]

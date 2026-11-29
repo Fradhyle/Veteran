@@ -49,12 +49,12 @@ print(f"Modality: {getattr(ds, 'Modality', 'N/A')}")
 annotations = pd.read_excel(XLSX_PATH, engine="openpyxl")
 row = annotations.loc[annotations["FileName"] == SAMPLE_FILE].iloc[0]
 
-species    = row["specie"]
-breed      = row["breed"]
+species = row["specie"]
+breed = row["breed"]
 projection = row["Projection"]
-quality    = row["Quality"]
+quality = row["Quality"]
 # TAG is pipe-separated; "no_finding" means a healthy image
-findings   = [t.strip() for t in str(row["TAG"]).split("|") if t.strip()]
+findings = [t.strip() for t in str(row["TAG"]).split("|") if t.strip()]
 
 print(f"\nAnnotation:")
 print(f"  Species / Breed : {species} / {breed}")
@@ -67,7 +67,7 @@ print(f"  Findings        : {', '.join(findings)}")
 img = pixels.astype(np.float32)
 p_low, p_high = np.percentile(img, [2, 98])
 img = np.clip(img, p_low, p_high)
-img = (img - p_low) / (p_high - p_low)   # now in [0, 1]
+img = (img - p_low) / (p_high - p_low)  # now in [0, 1]
 
 # MONOCHROME1: high pixel value = dark on film → invert so lungs appear dark
 if getattr(ds, "PhotometricInterpretation", "") == "MONOCHROME1":
@@ -81,17 +81,23 @@ ax.axis("off")
 
 ax.set_title(
     f"{species}  ·  {breed}  ·  Projection: {projection}",
-    fontsize=12, fontweight="bold", pad=10,
+    fontsize=12,
+    fontweight="bold",
+    pad=10,
 )
 
 # Annotation box below the image
 finding_text = ", ".join(findings) if findings else "—"
 info = f"Quality: {quality}\nFindings: {finding_text}"
 ax.text(
-    0.5, -0.02, info,
+    0.5,
+    -0.02,
+    info,
     transform=ax.transAxes,
-    ha="center", va="top",
-    fontsize=9, color="#333333",
+    ha="center",
+    va="top",
+    fontsize=9,
+    color="#333333",
     bbox=dict(boxstyle="round,pad=0.4", facecolor="#f5f5f5", edgecolor="#cccccc"),
 )
 
