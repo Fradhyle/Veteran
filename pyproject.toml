@@ -6,6 +6,7 @@
 name = "Veteran"
 version = "0.0.0"
 dependencies = [
+  "fastapi",
   "matplotlib",
   "numpy",
   "pandas",
