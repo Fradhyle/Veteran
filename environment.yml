@@ -6,6 +6,7 @@ dependencies:
   - fastapi
   - matplotlib
   - numpy
+  - opencv
   - openpyxl
   - pandas
   - pydicom
